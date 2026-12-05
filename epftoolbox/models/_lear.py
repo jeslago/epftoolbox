@@ -106,7 +106,7 @@ class LEAR(object):
         for h in range(24):
 
             # Predicting test dataset and saving
-            Yp[h] = self.models[h].predict(X)
+            Yp[h] = self.models[h].predict(X)[0]
         
         Yp = self.scalerY.inverse_transform(Yp.reshape(1, -1))
 
